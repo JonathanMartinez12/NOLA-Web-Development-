@@ -2,8 +2,8 @@ import { Metadata } from 'next';
 import { generateMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = generateMetadata({
-  title: 'Our Portfolio | Web Development Projects | New Orleans',
-  description: 'View our web development portfolio featuring Krewe of Christmas, Mendez Income Tax, and Fann\'s Cleaning Services projects. See how we help New Orleans businesses succeed online with custom websites and SEO.',
+  title: 'Portfolio | Websites for Fire Protection, Home Services & Local Businesses',
+  description: 'Websites we built for fire protection contractors, Fann\'s Cleaning Services, Martinez Insurance Solutions and more, with real results from local SEO. Based in New Orleans.',
   keywords: [
     'web development portfolio',
     'New Orleans web design projects',

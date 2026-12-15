@@ -31,7 +31,7 @@ const services = [
   {
     icon: FaSearch,
     title: 'SEO Optimization',
-    description: 'Comprehensive SEO services to help you rank #1 on Google and drive organic traffic.',
+    description: 'Local and technical SEO that helps customers in your area find you on Google and Maps.',
     features: [
       'Keyword research and strategy',
       'On-page and technical SEO',

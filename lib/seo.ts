@@ -10,51 +10,22 @@ interface SEOProps {
 }
 
 export const defaultKeywords = [
-  'web development New Orleans',
-  'SEO services New Orleans',
-  'NOLA web design',
+  'web design New Orleans',
+  'web design Metairie',
+  'web design Kenner',
   'New Orleans SEO company',
-  'website development Louisiana',
-  'search engine optimization',
-  'digital marketing New Orleans',
-  'responsive web design',
-  'e-commerce development',
-  'custom website design',
-  'local SEO services',
-  'WordPress development',
-  'React development',
-  'Next.js development',
-  'professional web design',
-  'mobile-friendly websites',
-  'website optimization',
-  'conversion rate optimization',
-  'Google ranking services',
-  'organic search results',
-  'keyword research',
-  'on-page SEO',
-  'technical SEO',
-  'content marketing',
-  'web development agency',
-  'affordable web design',
-  'small business websites',
-  'landing page design',
-  'UI/UX design',
-  'website maintenance',
-  'web application development',
-  'business website design',
-  'portfolio website design',
-  'blog development',
-  'website speed optimization',
-  'mobile app development',
-  'brand identity design',
-  'New Orleans digital agency',
-  'Louisiana web developers',
-  'Gulf Coast web design',
+  'local SEO New Orleans',
+  'small business website New Orleans',
+  'Google Business Profile setup',
+  'web design for contractors',
+  'fire protection company website',
+  'Next.js web development',
 ];
 
 export const siteConfig = {
   name: 'NOLA Web Development',
-  description: 'Get a FREE custom website when you purchase any SEO package! New Orleans web development and SEO services helping local businesses be seen by customers. Contact us for a personalized quote.',
+  defaultTitle: 'NOLA Web Development | Web Design & Local SEO in New Orleans, Metairie & Kenner',
+  description: 'Custom websites and local SEO for service businesses in New Orleans, Metairie and Kenner. Your website is included with our monthly SEO plan. Get a free website audit.',
   url: 'https://nolawebdevelopment.com',
   ogImage: '/images/og-image.jpg',
   creator: 'NOLA Web Development',
@@ -74,7 +45,7 @@ export function generateMetadata({
   ogType = 'website',
   canonicalUrl,
 }: SEOProps = {}): Metadata {
-  const fullTitle = title ? `${title} | ${siteConfig.name}` : siteConfig.name;
+  const fullTitle = title ? `${title} | ${siteConfig.name}` : siteConfig.defaultTitle;
 
   return {
     title: fullTitle,
@@ -108,7 +79,6 @@ export function generateMetadata({
       title: fullTitle,
       description,
       images: [ogImage],
-      creator: '@nolawebdev',
     },
     robots: {
       index: true,
@@ -121,10 +91,10 @@ export function generateMetadata({
         'max-snippet': -1,
       },
     },
-    verification: {
-      google: 'your-google-verification-code',
-      yandex: 'your-yandex-verification-code',
-    },
+    // Set NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION in Vercel if you verify with a meta tag.
+    ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+      ? { verification: { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION } }
+      : {}),
   };
 }
 
@@ -134,7 +104,9 @@ export const jsonLd = {
   name: siteConfig.name,
   description: siteConfig.description,
   url: siteConfig.url,
-  logo: `${siteConfig.url}/images/logo.png`,
+  logo: `${siteConfig.url}/logo.png`,
+  telephone: siteConfig.company.phone,
+  email: siteConfig.company.email,
   image: `${siteConfig.url}${siteConfig.ogImage}`,
   priceRange: '$$',
   address: {
@@ -148,10 +120,9 @@ export const jsonLd = {
     latitude: '29.9511',
     longitude: '-90.0715',
   },
-  areaServed: {
-    '@type': 'City',
-    name: 'New Orleans',
-  },
+  areaServed: ['New Orleans', 'Metairie', 'Kenner', 'Harahan', 'River Ridge', 'Gretna', 'Mandeville', 'Slidell'].map(
+    (name) => ({ '@type': 'City', name }),
+  ),
   serviceType: [
     'Web Development',
     'SEO Services',

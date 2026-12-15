@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
-import { FaFacebook, FaTwitter, FaLinkedin, FaInstagram, FaGithub } from 'react-icons/fa';
+import { FaFacebook, FaLinkedin, FaInstagram } from 'react-icons/fa';
 import { motion } from 'framer-motion';
 
 const footerLinks = {
@@ -26,13 +26,12 @@ const footerLinks = {
   ],
 };
 
-const socialLinks = [
-  { icon: FaFacebook, href: 'https://facebook.com', label: 'Facebook' },
-  { icon: FaTwitter, href: 'https://twitter.com', label: 'Twitter' },
-  { icon: FaLinkedin, href: 'https://linkedin.com', label: 'LinkedIn' },
-  { icon: FaInstagram, href: 'https://instagram.com', label: 'Instagram' },
-  { icon: FaGithub, href: 'https://github.com', label: 'GitHub' },
-];
+// Add your real profile URLs here. Icons only show for entries with a URL.
+const socialLinks: { icon: typeof FaFacebook; href: string; label: string }[] = [
+  { icon: FaFacebook, href: '', label: 'Facebook' },
+  { icon: FaLinkedin, href: '', label: 'LinkedIn' },
+  { icon: FaInstagram, href: '', label: 'Instagram' },
+].filter((s) => s.href);
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -64,8 +63,8 @@ export default function Footer() {
               </div>
             </div>
             <p className="text-slate-300 mb-6 leading-relaxed">
-              Building high-performance, SEO-optimized websites that drive results.
-              Your partner for digital success in New Orleans and beyond.
+              Custom websites and local SEO for service businesses in
+              Greater New Orleans and beyond.
             </p>
             <div className="flex space-x-4">
               {socialLinks.map((social, index) => (
@@ -141,7 +140,7 @@ export default function Footer() {
           >
             <h4 className="text-lg font-semibold mb-4">Get in Touch</h4>
             <ul className="space-y-3 text-slate-300">
-              <li>New Orleans, Louisiana</li>
+              <li>Serving New Orleans, Metairie & Kenner</li>
               <li>
                 <a
                   href="mailto:nolawebdev@gmail.com"

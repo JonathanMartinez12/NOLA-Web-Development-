@@ -122,7 +122,7 @@ const faqCategories: FAQCategory[] = [
       {
         question: 'Do you guarantee first page rankings on Google?',
         answer:
-          'No ethical SEO company can guarantee specific rankings because Google\'s algorithm is constantly changing. What we do guarantee is a data-driven strategy, transparent reporting, and consistent effort to improve your visibility. You can see real numbers from a client in our Fann's Cleaning case study.',
+          'No ethical SEO company can guarantee specific rankings because Google\'s algorithm is constantly changing. What we do guarantee is a data-driven strategy, transparent reporting, and consistent effort to improve your visibility. You can see real numbers from a client in our Fann\'s Cleaning case study.',
       },
       {
         question: 'What is local SEO and why does my business need it?',
